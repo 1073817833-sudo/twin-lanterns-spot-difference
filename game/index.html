@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="titlebar">
+    <div id="brand">
+      <span id="brand-lantern" aria-hidden="true"></span>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p id="tagline">Two festival pictures. One of them is lying.</p>
+      </div>
+    </div>
+    <nav id="level-tabs" aria-label="Choose a scene">
+      <button class="tab" data-level="0">1 · Harbor Dawn</button>
+      <button class="tab" data-level="1">2 · Lantern Market</button>
+      <button class="tab" data-level="2">3 · Observatory Night</button>
+    </nav>
+  </header>
+
+  <section id="hud" aria-live="polite">
+    <div class="hud-cell hud-found">
+      <span class="hud-label">Found</span>
+      <strong id="hud-found">0 / 10</strong>
+      <span id="hud-remaining">10 remaining</span>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">Time</span>
+      <strong id="hud-time">4:00</strong>
+      <div id="timebar"><div id="timebar-fill"></div></div>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">Score</span>
+      <strong id="hud-score">0</strong>
+      <span id="hud-streak"></span>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">Mistakes</span>
+      <strong id="hud-mistakes">0</strong>
+      <span class="hud-note">−5s each</span>
+    </div>
+    <div class="hud-cell hud-buttons">
+      <button id="btn-hint" type="button">Hint <span id="hint-count">(3)</span></button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-restart" type="button">Restart</button>
+    </div>
+  </section>
+
+  <section id="board-wrap">
+    <canvas id="board" width="1160" height="500"></canvas>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <p id="overlay-kicker">Scene complete</p>
+        <h2 id="overlay-title">Harbor Festival at Dawn</h2>
+        <p id="overlay-stars" aria-label="star rating">★★★</p>
+        <p id="overlay-detail"></p>
+        <div id="overlay-actions">
+          <button id="btn-next" type="button">Next scene →</button>
+          <button id="btn-replay" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="howto">
+    <span><b>Click</b> either picture where they differ.</span>
+    <span><b>H</b> hint · <b>R</b> restart · <b>1–3</b> scene · <b>Esc</b> pause</span>
+    <span id="scene-note"></span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

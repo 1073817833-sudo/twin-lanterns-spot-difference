@@ -1,0 +1,131 @@
+/* Twin Lanterns — page chrome around the two canvas panels.
+   Warm ink-and-paper festival theme; the pictures themselves are canvas art. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 500px at 50% -120px, #3a2b57 0%, transparent 60%),
+    linear-gradient(180deg, #1d1830 0%, #141021 100%);
+  color: #f4ead8;
+  font-family: Georgia, "Times New Roman", serif;
+  display: flex;
+  justify-content: center;
+  padding: 14px 10px 18px;
+}
+
+#stage { width: 1180px; max-width: 100%; }
+
+#titlebar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; margin-bottom: 10px;
+}
+#brand { display: flex; align-items: center; gap: 14px; }
+#brand-lantern {
+  width: 34px; height: 42px; flex: none; border-radius: 46% 46% 46% 46% / 52% 52% 48% 48%;
+  background: radial-gradient(circle at 50% 42%, #ffe9a8 0%, #ffb84d 55%, #e2703a 100%);
+  box-shadow: 0 0 22px 4px rgba(255, 178, 77, .55), inset 0 0 0 2px rgba(120, 52, 20, .5);
+  position: relative;
+}
+#brand-lantern::before, #brand-lantern::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  width: 16px; height: 5px; background: #7a3b1e; border-radius: 2px;
+}
+#brand-lantern::before { top: -5px; }
+#brand-lantern::after { bottom: -5px; }
+h1 { font-size: 34px; letter-spacing: .04em; font-weight: 700; color: #ffe9bd; }
+#tagline { font-style: italic; color: #cbb9e8; font-size: 15px; margin-top: 1px; }
+
+#level-tabs { display: flex; gap: 8px; }
+.tab {
+  font: inherit; font-size: 15px; cursor: pointer;
+  color: #e8dcff; background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(203, 185, 232, .45); border-radius: 999px;
+  padding: 8px 16px; transition: background .15s, color .15s;
+}
+.tab:hover { background: rgba(255, 255, 255, .14); }
+.tab.active { background: #ffb84d; border-color: #ffb84d; color: #3a1f08; font-weight: 700; }
+
+#hud {
+  display: flex; align-items: stretch; gap: 10px; margin-bottom: 10px;
+}
+.hud-cell {
+  background: rgba(255, 244, 214, .07);
+  border: 1px solid rgba(255, 217, 160, .28);
+  border-radius: 12px; padding: 7px 16px 8px; min-width: 128px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.hud-found { min-width: 210px; background: rgba(255, 184, 77, .14); }
+.hud-label {
+  font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #cbb9e8;
+}
+.hud-cell strong { font-size: 27px; line-height: 1.12; color: #fff3d6; font-variant-numeric: tabular-nums; }
+#hud-remaining { font-size: 16px; font-weight: 700; color: #ffb84d; }
+.hud-note, #hud-streak { font-size: 13px; color: #b7a6d9; font-style: italic; }
+#hud-time.danger { color: #ff8a7a; }
+#timebar {
+  height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .14);
+  margin-top: 3px; overflow: hidden; width: 110px;
+}
+#timebar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #ffb84d, #ffe9a8); border-radius: 3px; }
+#timebar-fill.danger { background: linear-gradient(90deg, #e2483a, #ff8a7a); }
+
+.hud-buttons { flex: 1; flex-direction: row; align-items: center; justify-content: flex-end; gap: 9px; }
+.hud-buttons button, #overlay-actions button {
+  font: inherit; font-size: 16px; cursor: pointer; border-radius: 10px;
+  padding: 10px 18px; border: 1px solid rgba(255, 217, 160, .5);
+  background: rgba(255, 255, 255, .07); color: #ffe9bd;
+  transition: background .15s, transform .05s;
+}
+.hud-buttons button:hover, #overlay-actions button:hover { background: rgba(255, 255, 255, .16); }
+.hud-buttons button:active, #overlay-actions button:active { transform: translateY(1px); }
+#btn-hint { background: #ffb84d; color: #3a1f08; font-weight: 700; border-color: #ffb84d; }
+#btn-hint:hover { background: #ffc978; }
+#btn-hint:disabled { opacity: .38; cursor: default; }
+
+#board-wrap { position: relative; }
+#board {
+  display: block; width: 100%; height: auto; border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 217, 160, .25);
+  cursor: crosshair; background: #241b3d;
+}
+#board.shake { animation: shake .32s ease-in-out; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  55% { transform: translateX(5px); }
+  80% { transform: translateX(-3px); }
+}
+
+#overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(18, 12, 34, .55); border-radius: 14px; backdrop-filter: blur(2px);
+}
+#overlay[hidden] { display: none; }
+#overlay-card {
+  text-align: center; padding: 34px 52px 30px; border-radius: 18px;
+  background: linear-gradient(180deg, #2e2450, #221a40);
+  border: 1px solid rgba(255, 217, 160, .55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+}
+#overlay-kicker {
+  font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #cbb9e8;
+}
+#overlay-title { font-size: 32px; color: #ffe9bd; margin: 6px 0 2px; }
+#overlay-stars { font-size: 44px; letter-spacing: .18em; color: #ffb84d; text-shadow: 0 0 18px rgba(255, 184, 77, .7); }
+#overlay-detail { font-size: 17px; color: #e8dcff; margin: 6px 0 20px; line-height: 1.5; }
+#overlay-detail .found-list {
+  list-style: none; margin: 12px auto 2px; max-width: 560px;
+  columns: 2; column-gap: 34px; text-align: left;
+  font-size: 14.5px; font-style: italic; color: #cbb9e8; line-height: 1.65;
+}
+#overlay-detail .found-list li::before { content: "✦ "; color: #ffb84d; font-style: normal; }
+#overlay-actions { display: flex; gap: 10px; justify-content: center; }
+#btn-next { background: #ffb84d; color: #3a1f08; font-weight: 700; border-color: #ffb84d; }
+
+#howto {
+  display: flex; justify-content: space-between; gap: 18px;
+  margin-top: 10px; font-size: 14.5px; color: #b7a6d9;
+}
+#howto b { color: #ffe9bd; }
+#scene-note { font-style: italic; text-align: right; }
